@@ -81,8 +81,8 @@ class Peptide:
 
         self.proforma = proforma.to_proforma(
             sequence=list(zip(self.sequence, self.modifications[1:-1])),
-            n_term=[n_mod] if n_mod is not None else n_mod,
-            c_term=[c_mod] if c_mod is not None else c_mod,
+            n_term=n_mod,
+            c_term=c_mod,
             charge_state=self.charge,
         )
 
