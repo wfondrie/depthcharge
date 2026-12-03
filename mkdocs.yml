@@ -74,6 +74,6 @@ markdown_extensions:
 extra:
   social:
     - icon: fontawesome/brands/bluesky
-      link: https://bsky.app/profile/willfondrie.com
+      link: https://bsky.app/profile/wfondrie.com
   version:
     provider: mike
