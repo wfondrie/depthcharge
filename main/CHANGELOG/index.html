@@ -2049,6 +2049,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 </ul>
 <h3 id="changed">Changed</h3>
 <ul>
+<li>The warning about skipped spectra now counts every reason that spectra were skipped, such as an invalid precursor charge or a missing precursor m/z, instead of naming only the last error. At most five reasons are named.</li>
 <li><code>SpectrumDataset</code> and <code>AnnotatedSpectrumDataset</code> now skip peak files that have already been added, as determined by their <code>peak_file_hash</code>, with a warning.</li>
 <li>Because of the new <code>peak_file_hash</code> column, <code>add_spectra()</code> cannot add peak files to Lance datasets that were created with previous versions of depthcharge.</li>
 <li>When a Lance dataset already exists at <code>path</code>, <code>SpectrumDataset</code> and <code>AnnotatedSpectrumDataset</code> now add only the peak files that it does not already contain, instead of overwriting it. This makes re-creating a dataset with the same peak files fast. Use <code>overwrite=True</code> for the previous behavior. DataFrame and parquet inputs, custom fields that are missing from the existing dataset, and datasets created with previous versions of depthcharge raise a <code>ValueError</code> unless <code>overwrite=True</code>.</li>
