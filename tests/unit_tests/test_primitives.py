@@ -76,6 +76,29 @@ def test_peptide_from_proforma():
     assert parsed.split() == reparsed.split()
 
 
+def test_peptide_terminal_proforma():
+    """Test ProForma strings for terminal modifications."""
+    n_term = Peptide.from_proforma("[Acetyl]-PEPTIDE")
+    assert n_term.proforma == "[Acetyl]-PEPTIDE"
+    assert Peptide.from_proforma(n_term.proforma).split() == n_term.split()
+
+    c_term = Peptide.from_proforma("PEPTIDE-[Amidated]")
+    assert c_term.proforma == "PEPTIDE-[Amidated]"
+    assert Peptide.from_proforma(c_term.proforma).split() == c_term.split()
+
+    both = Peptide.from_proforma("[+42.011]-PEPTIDE-[+1]/2")
+    assert both.proforma == "[+42.011]-PEPTIDE-[+1]/2"
+    assert Peptide.from_proforma(both.proforma).split() == both.split()
+
+    mskb = Peptide.from_massivekb("+42.011EDITH", 2)
+    assert mskb.proforma == "[Acetyl]-EDITH/2"
+    assert Peptide.from_proforma(mskb.proforma).split() == mskb.split()
+
+    mods = ["Acetyl", None, None, None, None, "Amidated"]
+    direct = Peptide("PEPT", mods)
+    assert direct.proforma == "[Acetyl]-PEPT-[Amidated]"
+
+
 def test_peptide_from_massivekb():
     """Test MassIVE-KB parsing."""
     parsed = Peptide.from_massivekb("LESLIEK")
