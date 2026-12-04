@@ -2066,6 +2066,7 @@ and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semant
 <h3 id="fixed">Fixed</h3>
 <ul>
 <li><code>MoleculeTokenizer</code> now splits SELFIES strings that are also valid SMILES, such as <code>[C][C][O]</code>, into their SELFIES symbols. Previously, these were parsed as SMILES, which produced different tokens, such as <code>[CH0]</code>.</li>
+<li><code>Peptide.proforma</code> now formats N-terminal and C-terminal modifications as valid ProForma strings instead of nested <code>GenericModification</code>/<code>MassModification</code> representations.</li>
 <li><code>spectra_to_stream()</code> no longer drops spectra when joining the <code>metadata_df</code> adds rows to a batch beyond <code>batch_size</code>, such as when a <code>scan_id</code> appears more than once.</li>
 <li><code>StreamingSpectrumDataset</code> now respects <code>batch_size</code> for polars DataFrame and parquet file inputs. Previously, these inputs were yielded in batches that matched how the data was stored, regardless of <code>batch_size</code>.</li>
 <li><code>add_spectra()</code> can now add peak files to datasets created from polars DataFrames, which previously failed because of mismatched Arrow types.</li>
