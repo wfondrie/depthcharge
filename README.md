@@ -16,11 +16,13 @@ Depthcharge delivers these building blocks in the form of PyTorch modules, which
 
 ## Installation
 
-Depthcharge requires Python 3.10-3.13 and can be installed from PyPI:
+We recommend installing Depthcharge with [uv](https://docs.astral.sh/uv/):
 
 ```sh
-pip install depthcharge-ms
+uv add depthcharge-ms
 ```
+
+Depthcharge can also be installed from PyPI with `pip install depthcharge-ms`.
 
 ## Quick start
 

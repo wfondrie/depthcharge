@@ -6,6 +6,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 ### Added
+- Added support for Python 3.14 and 3.15.
 - Added the `shuffle` and `seed` parameters to `SpectrumDataset` and `AnnotatedSpectrumDataset` (and their `from_lance()` methods), which load the mass spectra in a new random order each epoch. Blocks of `batch_size` consecutive spectra are read in a random order, then the spectra are shuffled within a buffer of 16 blocks.
 - Added the `set_epoch()` method to `SpectrumDataset` and `AnnotatedSpectrumDataset`, which sets the epoch that determines the shuffled order.
 - Added the `peak_file_hash` column to parsed mass spectra, which contains a fingerprint of the contents of the originating peak file. This distinguishes peak files that share the same name.
