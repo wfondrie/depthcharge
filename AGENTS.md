@@ -24,7 +24,7 @@ Transformers.
 
 ## Setup and commands
 
-We use [uv](https://docs.astral.sh/uv/). Python 3.10-3.15 is supported.
+We use [uv](https://docs.astral.sh/uv/). Python 3.10-3.13 is supported.
 
 ```bash
 uv sync --dev                # Install the package and dev dependencies
