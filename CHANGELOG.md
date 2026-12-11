@@ -5,6 +5,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [v0.6.0]
 ### Added
 - Added the `shuffle` and `seed` parameters to `SpectrumDataset` and `AnnotatedSpectrumDataset` (and their `from_lance()` methods), which load the mass spectra in a new random order each epoch. Blocks of `batch_size` consecutive spectra are read in a random order, then the spectra are shuffled within a buffer of 16 blocks.
 - Added the `set_epoch()` method to `SpectrumDataset` and `AnnotatedSpectrumDataset`, which sets the epoch that determines the shuffled order.
