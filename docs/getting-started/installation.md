@@ -2,16 +2,10 @@
 
 ## Requirements
 
-### Python
-Depthcharge is a Python package and requires Python 3.10-3.13.
-To check what version of Python you have installed, you can run:
-
-``` sh
-$ python --version
-```
-
-If you do not have Python installed, we recommend [uv](https://docs.astral.sh/uv/), which can install and manage Python versions for you.
-See the [uv documentation](https://docs.astral.sh/uv/guides/install-python/) for details.
+### uv
+We recommend installing Depthcharge with [uv](https://docs.astral.sh/uv/), a fast Python package and project manager.
+uv installs and manages Python for you, so you do not need to install Python or create a virtual environment yourself.
+To install uv, follow the [uv installation instructions](https://docs.astral.sh/uv/getting-started/installation/).
 
 ### PyTorch (*optional*)
 Depthcharge creates PyTorch modules which you can use to create deep learning models for your application.
@@ -25,12 +19,17 @@ If you want to interact with cloud resources, install the relevant cloudpathlib 
 
 ## Install depthcharge
 
-Depthcharge can be installed with `pip`, directly from PyPI:
-```sh
-$ pip install depthcharge-ms
-```
-
-Or added to a project with uv:
+Add Depthcharge to your project with uv:
 ```sh
 $ uv add depthcharge-ms
+```
+
+If you do not have a project yet, create one first with `uv init`.
+uv will select a version of Python that Depthcharge supports and download it if needed.
+
+### Install with pip
+
+If you prefer to manage Python yourself, Depthcharge can also be installed with `pip`, directly from PyPI:
+```sh
+$ pip install depthcharge-ms
 ```
