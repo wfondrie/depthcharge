@@ -76,6 +76,31 @@ def test_peptide_from_proforma():
     assert parsed.split() == reparsed.split()
 
 
+@pytest.mark.parametrize(
+    ("accession", "name"),
+    [
+        ("EM[UNIMOD:35]K", "EM[Oxidation]K"),
+        ("EC[U:4]K/2", "EC[Carbamidomethyl]K/2"),
+        ("[UNIMOD:1]-EMK", "[Acetyl]-EMK"),
+        ("<[UNIMOD:4]@C>ECK", "EC[Carbamidomethyl]K"),
+        ("EC[UNIMOD:4][+1]K", "EC[Carbamidomethyl][+1]K"),
+    ],
+)
+def test_peptide_accessions(accession, name):
+    """Test that accessions are not mistaken for masses."""
+    parsed = Peptide.from_proforma(accession)
+    assert parsed.split() == Peptide.from_proforma(name).split()
+
+    reparsed = Peptide.from_proforma(parsed.proforma)
+    assert reparsed.split() == parsed.split()
+
+
+def test_peptide_psi_mod_accession():
+    """Test that PSI-MOD accessions are not mistaken for masses."""
+    parsed = Peptide.from_proforma("ES[MOD:00046]K")
+    assert parsed.proforma == "ES[MOD:00046]K"
+
+
 def test_peptide_terminal_proforma():
     """Test ProForma strings for terminal modifications."""
     n_term = Peptide.from_proforma("[Acetyl]-PEPTIDE")

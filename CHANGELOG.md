@@ -5,6 +5,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Fixed
+- `Peptide` and `PeptideTokenizer` no longer treat the accession of a ProForma modification as its mass. Previously, `C[UNIMOD:4]` was parsed as a mass shift of +4 Da instead of as carbamidomethylation, and `S[MOD:00046]` as +46 Da. Accessions now yield the same tokens as the modification's name, such as `C[Carbamidomethyl]`. Peptide tokenizers created from sequences with accessions have a different vocabulary, so models trained with them need to be retrained.
 
 ## [v0.6.0]
 ### Added
