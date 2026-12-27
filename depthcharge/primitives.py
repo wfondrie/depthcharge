@@ -12,7 +12,11 @@ import torch
 from numpy.typing import ArrayLike
 from PIL.PngImagePlugin import PngImageFile
 from pyteomics import proforma
-from pyteomics.proforma import GenericModification, MassModification
+from pyteomics.proforma import (
+    GenericModification,
+    MassModification,
+    ModificationBase,
+)
 from rdkit import Chem
 from rdkit.Chem import Draw
 from spectrum_utils.spectrum import MsmsSpectrum
@@ -438,21 +442,29 @@ class MassSpectrum(MsmsSpectrum):
 
 
 def _resolve_mod(
-    mod: MassModification | GenericModification | str | float,
-) -> MassModification | GenericModification:
+    mod: MassModification | ModificationBase | str | float,
+) -> MassModification | ModificationBase:
     """Resolve the type of a modification.
 
     Parameters
     ----------
-    mod : MassModification, GenericModification, str, or float
+    mod : MassModification, ModificationBase, str, or float
         The modification to resolve.
 
     Returns
     -------
-    MassModification or GenericModification
+    MassModification or ModificationBase
         The best modification for the input type.
 
     """
+    # The value of an accession, such as "4" for [UNIMOD:4], is not a mass:
+    if (
+        isinstance(mod, ModificationBase)
+        and not isinstance(mod, GenericModification)
+        and mod.value.isdecimal()
+    ):
+        return mod
+
     try:
         mod = mod.value
     except AttributeError:

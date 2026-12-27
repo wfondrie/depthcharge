@@ -97,10 +97,10 @@ def test_replace_deamidated():
 
     # Alternative spellings of deamidation are replaced as well:
     tokens = tokenizer.tokenize(
-        ["N[Deamidation]LESLQ[U:Deamidated]EK"],
+        ["N[Deamidation]LESLQ[U:Deamidated]EK", "N[UNIMOD:7]LESLQ[U:7]EK"],
         to_strings=True,
-    )[0]
-    assert tokens == list("DLESLEEK")
+    )
+    assert tokens == [list("DLESLEEK")] * 2
 
     charges = torch.tensor([2])
     torch.testing.assert_close(
@@ -120,6 +120,24 @@ def test_replace_deamidated():
     tokens = tokenizer.tokenize(seqs, to_strings=True)[0]
     assert tokens[0] == "N[Deamidated]"
     assert tokens[5] == "Q[Deamidated]"
+
+
+def test_accessions():
+    """Test that accessions and names yield the same tokens and masses."""
+    names = ["[Acetyl]-EC[Carbamidomethyl]K", "EM[Oxidation]K"]
+    accessions = ["[UNIMOD:1]-EC[UNIMOD:4]K", "EM[U:35]K"]
+    by_name = PeptideTokenizer.from_proforma(names)
+    by_accession = PeptideTokenizer.from_proforma(accessions)
+    assert by_accession.residues == by_name.residues
+
+    tokens = by_name.tokenize(names)
+    torch.testing.assert_close(by_name.tokenize(accessions), tokens)
+
+    charges = torch.tensor([2, 2])
+    torch.testing.assert_close(
+        by_accession.calculate_precursor_ions(accessions, charges),
+        by_name.calculate_precursor_ions(names, charges),
+    )
 
 
 def test_torch_precursor_ions():
